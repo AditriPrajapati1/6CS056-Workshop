@@ -1,51 +1,68 @@
-
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Course Details</title>
-</head>
-<body>
+<x-layouts.app title="Course Details">
 
     <h1>Course Details</h1>
 
-    <p>
-        <strong>ID:</strong>
-        {{ $course->id }}
-    </p>
+    <div class="detail-card">
 
-    <p>
-        <strong>Course Name:</strong>
-        {{ $course->name }}
-    </p>
+        <p>
+            <strong>Course ID:</strong>
+            {{ $course->id }}
+        </p>
 
-    <p>
-        <strong>Description:</strong>
-        {{ $course->description ?? 'Not provided' }}
-    </p>
+        <p>
+            <strong>Course Name:</strong>
+            {{ $course->name }}
+        </p>
 
-    <p>
-        <strong>Duration:</strong>
-        {{ $course->duration_weeks }} weeks
-    </p>
+        <p>
+            <strong>Description:</strong>
+            {{ $course->description ?? 'No description provided' }}
+        </p>
 
-    <p>
-        <strong>Fee:</strong>
-        {{ $course->fee }}
-    </p>
+        <p>
+            <strong>Duration:</strong>
+            {{ $course->duration_weeks }} weeks
+        </p>
 
-    <p>
-        <strong>Difficulty:</strong>
-        {{ ucfirst($course->difficulty) }}
-    </p>
+        <p>
+            <strong>Fee:</strong>
+            {{ number_format((float) $course->fee, 2) }}
+        </p>
 
-    <p>
-        <strong>Status:</strong>
-        {{ $course->is_active ? 'Active' : 'Inactive' }}
-    </p>
+        <p>
+            <strong>Difficulty:</strong>
+            {{ ucfirst($course->difficulty) }}
+        </p>
 
-    <br>
+        <p>
+            <strong>Status:</strong>
 
-    <a href="/courses">Back to Course List</a>
+            @if($course->is_active)
+                Active
+            @else
+                Inactive
+            @endif
 
-</body>
-</html>
+        </p>
+
+        <div class="detail-actions">
+
+            <a
+                href="{{ route('courses.index') }}"
+                class="btn btn-secondary"
+            >
+                ← Back to Courses
+            </a>
+
+            <a
+                href="{{ route('courses.edit', $course) }}"
+                class="btn btn-warning"
+            >
+                Edit Course
+            </a>
+
+        </div>
+
+    </div>
+
+</x-layouts.app>

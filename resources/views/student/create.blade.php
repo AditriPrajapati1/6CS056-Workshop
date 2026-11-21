@@ -1,41 +1,11 @@
+<x-layouts.app title="Create Student">
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Add Student</title>
-</head>
-<body>
+    <h1>Create Student</h1>
 
-    <h1>Register New Student</h1>
+    <div class="form-card">
 
-    <form action="/students" method="POST">
-        @csrf
+        <x-students.form />
 
-        <label>Name:</label>
-        <input type="text" name="name" required>
-        <br><br>
+    </div>
 
-        <label>Email:</label>
-        <input type="email" name="email" required>
-        <br><br>
-
-        <label>Phone:</label>
-        <input type="text" name="phone" required>
-        <br><br>
-
-        <label>Address:</label>
-        <textarea name="address"></textarea>
-        <br><br>
-
-        <label>Date of Birth:</label>
-        <input type="date" name="date_of_birth">
-        <br><br>
-
-        <button type="submit">Register Student</button>
-    </form>
-
-    <br>
-    <a href="/students">Back to Student List</a>
-
-</body>
-</html>
+</x-layouts.app>
