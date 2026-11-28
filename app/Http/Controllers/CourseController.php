@@ -67,17 +67,41 @@ class CourseController extends Controller
     private function rules(): array
     {
         return [
-            'name' => 'required|string|max:255',
+            'name' => [
+                'required',
+                'string',
+                'max:255',
+                'regex:/^[\pL\pN][\pL\pN\s&().,\'’:+\/-]*$/u',
+            ],
 
-            'description' => 'nullable|string|max:1000',
+            'description' => [
+                'required',
+                'string',
+                'max:1000',
+            ],
 
-            'duration_weeks' => 'required|integer|min:1',
+            'duration_weeks' => [
+                'required',
+                'integer',
+                'min:1',
+            ],
 
-            'fee' => 'required|numeric|min:0',
+            'fee' => [
+                'required',
+                'numeric',
+                'min:0',
+                'decimal:0,2',
+            ],
 
-            'difficulty' => 'required|in:easy,medium,hard',
+            'difficulty' => [
+                'required',
+                'in:easy,medium,hard',
+            ],
 
-            'is_active' => 'required|boolean',
+            'is_active' => [
+                'required',
+                'boolean',
+            ],
         ];
     }
 }

@@ -23,10 +23,6 @@ class Student extends Model
 
     public function getAgeAttribute(): ?int
     {
-        if (!$this->date_of_birth) {
-            return null;
-        }
-
-        return $this->date_of_birth->age;
+        return $this->date_of_birth?->age;
     }
 }
