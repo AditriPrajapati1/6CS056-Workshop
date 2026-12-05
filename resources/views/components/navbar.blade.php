@@ -8,27 +8,51 @@
 
         <div class="navbar-links">
 
-            <a
-                href="{{ route('students.index') }}"
-                class="{{ request()->routeIs('students.*') ? 'active' : '' }}"
-            >
-                Students
-            </a>
+            @auth
 
-            <a
-                href="{{ route('courses.index') }}"
-                class="{{ request()->routeIs('courses.*') ? 'active' : '' }}"
-            >
-                Courses
-            </a>
+                <a
+                    href="{{ route('students.index') }}"
+                    class="{{ request()->routeIs('students.*') ? 'active' : '' }}"
+                >
+                    Students
+                </a>
 
-            <a href="{{ route('students.create') }}" class="nav-add">
-                Add Student
-            </a>
+                <a
+                    href="{{ route('courses.index') }}"
+                    class="{{ request()->routeIs('courses.*') ? 'active' : '' }}"
+                >
+                    Courses
+                </a>
 
-            <a href="{{ route('courses.create') }}" class="nav-add">
-                Add Course
-            </a>
+                <a href="{{ route('students.create') }}" class="nav-add">
+                    Add Student
+                </a>
+
+                <a href="{{ route('courses.create') }}" class="nav-add">
+                    Add Course
+                </a>
+
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+
+                    <button type="submit" class="nav-link">
+                        Log Out
+                    </button>
+                </form>
+
+            @endauth
+
+            @guest
+
+                <a href="{{ route('register') }}" class="nav-add">
+                    Register
+                </a>
+
+                <a href="{{ route('login') }}" class="nav-add">
+                    Login
+                </a>
+
+            @endguest
 
         </div>
 
