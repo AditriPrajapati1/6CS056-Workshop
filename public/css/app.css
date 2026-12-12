@@ -84,6 +84,27 @@ p {
     flex-wrap: wrap;
 }
 
+.navbar-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    padding: 8px;
+    border: 1px solid #64748b;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.navbar-toggle span {
+    width: 21px;
+    height: 2px;
+    background-color: #f8fafc;
+}
+
 .navbar-links a,
 .navbar-links button.nav-link {
     display: inline-flex;
@@ -538,4 +559,90 @@ form p {
 
 .actions .btn {
     margin: 0;
+}
+
+@media (max-width: 760px) {
+    .navbar-container {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .navbar-toggle {
+        display: inline-flex;
+    }
+
+    .navbar-links {
+        display: none;
+        width: 100%;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 4px;
+        padding-top: 8px;
+    }
+
+    .navbar-links.is-open {
+        display: flex;
+    }
+
+    .navbar-links a,
+    .navbar-links button.nav-link {
+        width: 100%;
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    .navbar-links form {
+        width: 100%;
+    }
+
+    .container {
+        width: min(94%, 1200px);
+        margin-top: 24px;
+        margin-bottom: 24px;
+    }
+
+    .form-card,
+    .detail-card {
+        padding: 20px;
+    }
+
+    .table-wrapper {
+        max-width: 100%;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #student-pagination {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    #student-page {
+        margin: 0 4px !important;
+    }
+}
+
+@media (max-width: 420px) {
+    .navbar-brand {
+        max-width: calc(100% - 54px);
+        font-size: 18px;
+        white-space: normal;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .form-card,
+    .detail-card {
+        padding: 16px;
+    }
+
+    #student-pagination .btn {
+        padding: 8px 10px;
+    }
 }
