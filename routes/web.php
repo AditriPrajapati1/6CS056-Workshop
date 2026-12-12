@@ -36,9 +36,20 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
-    // Students and Courses
+    // Course search route
+    // Must be before the course resource route
+    Route::get('/courses/search', [CourseController::class, 'search'])
+        ->name('courses.search');
+
+    // Student data route
+    // Must be before the student resource route
+    Route::get('/students/data', [StudentController::class, 'data'])
+        ->name('students.data');
+
+    // Student CRUD routes
     Route::resource('students', StudentController::class);
 
+    // Course CRUD routes
     Route::resource('courses', CourseController::class);
 
 });

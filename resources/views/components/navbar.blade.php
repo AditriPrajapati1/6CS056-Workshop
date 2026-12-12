@@ -6,7 +6,19 @@
             Training Institute
         </a>
 
-        <div class="navbar-links">
+        <button
+            type="button"
+            class="navbar-toggle"
+            aria-controls="primary-navigation"
+            aria-expanded="false"
+            aria-label="Open navigation menu"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="navbar-links" id="primary-navigation">
 
             @auth
 
@@ -59,3 +71,33 @@
     </div>
 
 </nav>
+
+<script>
+    const navigationToggle = document.querySelector('.navbar-toggle');
+    const primaryNavigation = document.querySelector('#primary-navigation');
+
+    navigationToggle.addEventListener('click', function () {
+        const isExpanded = this.getAttribute('aria-expanded') === 'true';
+
+        this.setAttribute('aria-expanded', String(!isExpanded));
+        this.setAttribute('aria-label', isExpanded ? 'Open navigation menu' : 'Close navigation menu');
+        primaryNavigation.classList.toggle('is-open', !isExpanded);
+    });
+
+    primaryNavigation.addEventListener('click', function (event) {
+        if (event.target.closest('a, button')) {
+            navigationToggle.setAttribute('aria-expanded', 'false');
+            navigationToggle.setAttribute('aria-label', 'Open navigation menu');
+            primaryNavigation.classList.remove('is-open');
+        }
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && primaryNavigation.classList.contains('is-open')) {
+            navigationToggle.setAttribute('aria-expanded', 'false');
+            navigationToggle.setAttribute('aria-label', 'Open navigation menu');
+            primaryNavigation.classList.remove('is-open');
+            navigationToggle.focus();
+        }
+    });
+</script>
