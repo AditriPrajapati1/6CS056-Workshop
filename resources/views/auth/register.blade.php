@@ -60,12 +60,67 @@
             </div>
 
             <div class="form-group">
+                <label for="phone">Phone Number</label>
+
+                <input
+                    type="text"
+                    id="phone"
+                    name="phone"
+                    value="{{ old('phone') }}"
+                    inputmode="numeric"
+                    pattern="[0-9 +\-]{7,20}"
+                    maxlength="20"
+                    autocomplete="tel"
+                    aria-invalid="{{ $errors->has('phone') ? 'true' : 'false' }}"
+                    @if($errors->has('phone')) aria-describedby="phone-error" @endif
+                    required
+                >
+
+                @error('phone')
+                    <p class="field-error" id="phone-error">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="form-group">
+                <label for="address">Address (optional)</label>
+                <textarea
+                    id="address"
+                    name="address"
+                    maxlength="500"
+                    aria-invalid="{{ $errors->has('address') ? 'true' : 'false' }}"
+                    @if($errors->has('address')) aria-describedby="address-error" @endif
+                >{{ old('address') }}</textarea>
+                @error('address')
+                    <p class="field-error" id="address-error">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="form-group">
+                <label for="date_of_birth">Date of Birth (optional)</label>
+                <input
+                    type="date"
+                    id="date_of_birth"
+                    name="date_of_birth"
+                    value="{{ old('date_of_birth') }}"
+                    max="{{ now()->toDateString() }}"
+                    aria-invalid="{{ $errors->has('date_of_birth') ? 'true' : 'false' }}"
+                    @if($errors->has('date_of_birth')) aria-describedby="dob-error" @endif
+                >
+                @error('date_of_birth')
+                    <p class="field-error" id="dob-error">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="form-group">
                 <label for="password">Password</label>
 
                 <input
                     type="password"
                     id="password"
                     name="password"
+                    minlength="8"
+                    maxlength="255"
+                    autocomplete="new-password"
                     required
                 >
             </div>
@@ -77,6 +132,9 @@
                     type="password"
                     id="password_confirmation"
                     name="password_confirmation"
+                    minlength="8"
+                    maxlength="255"
+                    autocomplete="new-password"
                     required
                 >
             </div>

@@ -1,7 +1,7 @@
 <form
     method="POST"
     action="{{ isset($student)
-        ? route('students.update', $student)
+        ? Illuminate\Support\Facades\URL::signedRoute('students.update', ['student' => $student])
         : route('students.store') }}"
 >
 
@@ -19,6 +19,8 @@
             id="name"
             name="name"
             value="{{ old('name', $student->name ?? '') }}"
+            maxlength="255"
+            required
         >
 
         @error('name')
@@ -34,6 +36,8 @@
             id="email"
             name="email"
             value="{{ old('email', $student->email ?? '') }}"
+            maxlength="255"
+            required
         >
 
         @error('email')
@@ -49,6 +53,10 @@
             id="phone"
             name="phone"
             value="{{ old('phone', $student->phone ?? '') }}"
+            inputmode="numeric"
+            pattern="[0-9 +\-]{7,20}"
+            maxlength="20"
+            required
         >
 
         @error('phone')
@@ -76,6 +84,7 @@
             type="date"
             id="date_of_birth"
             name="date_of_birth"
+            max="{{ now()->toDateString() }}"
             value="{{ old(
                 'date_of_birth',
                 isset($student) && $student->date_of_birth

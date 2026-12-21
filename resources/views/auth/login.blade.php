@@ -32,6 +32,7 @@
                     id="email"
                     name="email"
                     value="{{ old('email') }}"
+                    maxlength="255"
                     autocomplete="email"
                     required
                 >
@@ -44,6 +45,7 @@
                     type="password"
                     id="password"
                     name="password"
+                    maxlength="255"
                     autocomplete="current-password"
                     required
                 >

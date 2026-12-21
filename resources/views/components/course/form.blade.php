@@ -1,7 +1,7 @@
 <form
     method="POST"
     action="{{ isset($course)
-        ? route('courses.update', $course)
+        ? Illuminate\Support\Facades\URL::signedRoute('courses.update', ['course' => $course])
         : route('courses.store') }}"
 >
 
@@ -20,6 +20,8 @@
             id="name"
             name="name"
             value="{{ old('name', $course->name ?? '') }}"
+            maxlength="255"
+            required
         >
 
         @error('name')
@@ -34,6 +36,7 @@
         <textarea
             id="description"
             name="description"
+            maxlength="2000"
         >{{ old('description', $course->description ?? '') }}</textarea>
 
         @error('description')
@@ -50,7 +53,9 @@
             id="duration_weeks"
             name="duration_weeks"
             min="1"
+            max="520"
             value="{{ old('duration_weeks', $course->duration_weeks ?? '') }}"
+            required
         >
 
         @error('duration_weeks')
@@ -67,8 +72,10 @@
             id="fee"
             name="fee"
             min="0"
+            max="9999999"
             step="0.01"
             value="{{ old('fee', $course->fee ?? '') }}"
+            required
         >
 
         @error('fee')
@@ -80,7 +87,7 @@
     <div>
         <label for="difficulty">Difficulty</label>
 
-        <select id="difficulty" name="difficulty">
+        <select id="difficulty" name="difficulty" required>
 
             <option value="">Select Difficulty</option>
 
@@ -116,7 +123,7 @@
     <div>
         <label for="is_active">Course Status</label>
 
-        <select id="is_active" name="is_active">
+        <select id="is_active" name="is_active" required>
 
             <option
                 value="1"

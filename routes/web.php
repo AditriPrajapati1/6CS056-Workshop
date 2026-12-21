@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\StudentController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 // Public homepage
@@ -18,6 +19,7 @@ Route::middleware('guest')->group(function () {
         ->name('login');
 
     Route::post('/login', [AuthController::class, 'login'])
+        ->middleware('throttle:5,1')
         ->name('login.authenticate');
 
     // Registration
@@ -46,10 +48,26 @@ Route::middleware('auth')->group(function () {
     Route::get('/students/data', [StudentController::class, 'data'])
         ->name('students.data');
 
-    // Student CRUD routes
-    Route::resource('students', StudentController::class);
+    // Student CRUD routes. The detail, edit, update and delete URLs are
+    // signed so their ID cannot be changed manually in the address bar.
+    Route::resource('students', StudentController::class)
+        ->except(['show', 'edit', 'update', 'destroy']);
 
-    // Course CRUD routes
-    Route::resource('courses', CourseController::class);
+    Route::resource('students', StudentController::class)
+        ->only(['show', 'edit', 'update', 'destroy'])
+        ->middleware('signed');
+
+    // Course CRUD routes. The detail, edit, update and delete URLs are
+    // signed so their ID cannot be changed manually in the address bar.
+    Route::resource('courses', CourseController::class)
+        ->except(['show', 'edit', 'update', 'destroy']);
+
+    Route::resource('courses', CourseController::class)
+        ->only(['show', 'edit', 'update', 'destroy'])
+        ->middleware('signed');
+
+    Route::get('/admin/users', [UserController::class, 'index'])
+        ->middleware('can:view-users')
+        ->name('admin.users.index');
 
 });

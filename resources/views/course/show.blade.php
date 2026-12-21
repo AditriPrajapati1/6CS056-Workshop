@@ -55,7 +55,7 @@
             </a>
 
             <a
-                href="{{ route('courses.edit', $course) }}"
+                href="{{ Illuminate\Support\Facades\URL::signedRoute('courses.edit', ['course' => $course]) }}"
                 class="btn btn-warning"
             >
                 Edit Course
