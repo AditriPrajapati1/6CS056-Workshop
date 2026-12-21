@@ -62,6 +62,18 @@
         </button>
     </div>
 
+    <dialog id="student-delete-dialog" class="delete-dialog" aria-labelledby="student-delete-title">
+        <div class="delete-modal-content">
+            <button type="button" class="delete-modal-close" aria-label="Close" id="student-delete-close">&times;</button>
+            <h2 id="student-delete-title">Confirm Deletion</h2>
+            <p>Are you sure you want to delete this student? This action cannot be undone.</p>
+            <div class="delete-modal-actions">
+                <button type="button" class="btn btn-secondary" id="student-delete-cancel">Cancel</button>
+                <button type="button" class="btn btn-danger" id="student-delete-confirm">Delete</button>
+            </div>
+        </div>
+    </dialog>
+
     <script>
         const studentSearchInput = document.querySelector('#student-search');
         const studentTableBody = document.querySelector('#student-table-body');
@@ -74,6 +86,12 @@
         let lastStudentPage = 1;
         let studentController = null;
         let studentSearchTimeout = null;
+        let studentDeleteForm = null;
+
+        const studentDeleteDialog = document.querySelector('#student-delete-dialog');
+        const studentDeleteConfirm = document.querySelector('#student-delete-confirm');
+        const studentDeleteCancel = document.querySelector('#student-delete-cancel');
+        const studentDeleteClose = document.querySelector('#student-delete-close');
 
         function escapeStudentHtml(value) {
             return String(value ?? '').replace(/[&<>"']/g, function (character) {
@@ -103,6 +121,30 @@
 
             data.students.forEach(function (student) {
                 const id = Number(student.id);
+                const showUrl = escapeStudentHtml(student.show_url);
+                const editUrl = escapeStudentHtml(student.edit_url);
+                const deleteUrl = escapeStudentHtml(student.delete_url);
+                let actions = `
+                    <a href="${showUrl}" class="btn btn-primary">View</a>
+                `;
+
+                if (Boolean(student.can_edit)) {
+                    actions += `<a href="${editUrl}" class="btn btn-warning">Edit</a>`;
+                }
+
+                if (Boolean(student.can_delete)) {
+                    actions += `
+                        <form
+                            action="${deleteUrl}"
+                            method="POST"
+                            style="display: inline;"
+                        >
+                            <input type="hidden" name="_token" value="${studentCsrfToken}">
+                            <input type="hidden" name="_method" value="DELETE">
+                            <button type="button" class="btn btn-danger student-delete-trigger">Delete</button>
+                        </form>
+                    `;
+                }
 
                 rows += `
                     <tr>
@@ -111,27 +153,7 @@
                         <td>${escapeStudentHtml(student.email)}</td>
                         <td>${escapeStudentHtml(student.phone)}</td>
                         <td class="actions">
-                            <a href="/students/${id}" class="btn btn-primary">
-                                View
-                            </a>
-
-                            <a href="/students/${id}/edit" class="btn btn-warning">
-                                Edit
-                            </a>
-
-                            <form
-                                action="/students/${id}"
-                                method="POST"
-                                style="display: inline;"
-                                onsubmit="return confirm('Are you sure you want to delete this student?')"
-                            >
-                                <input type="hidden" name="_token" value="${studentCsrfToken}">
-                                <input type="hidden" name="_method" value="DELETE">
-
-                                <button type="submit" class="btn btn-danger">
-                                    Delete
-                                </button>
-                            </form>
+                            ${actions}
                         </td>
                     </tr>
                 `;
@@ -217,6 +239,31 @@
                 studentError.style.display = 'block';
             }
         }
+
+        studentTableBody.addEventListener('click', function (event) {
+            const deleteTrigger = event.target.closest('.student-delete-trigger');
+
+            if (!deleteTrigger) {
+                return;
+            }
+
+            studentDeleteForm = deleteTrigger.closest('form');
+            studentDeleteDialog.showModal();
+        });
+
+        studentDeleteConfirm.addEventListener('click', function () {
+            if (studentDeleteForm) {
+                studentDeleteForm.submit();
+            }
+        });
+
+        studentDeleteCancel.addEventListener('click', function () {
+            studentDeleteDialog.close();
+        });
+
+        studentDeleteClose.addEventListener('click', function () {
+            studentDeleteDialog.close();
+        });
 
         document.querySelector('#student-next').addEventListener('click', function () {
             if (currentStudentPage < lastStudentPage) {

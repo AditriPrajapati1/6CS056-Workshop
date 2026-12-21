@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreCourseRequest;
+use App\Http\Requests\UpdateCourseRequest;
 use App\Models\Course;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\URL;
 
 class CourseController extends Controller
 {
@@ -21,9 +24,9 @@ class CourseController extends Controller
     }
 
     // Store a new course
-    public function store(Request $request)
+    public function store(StoreCourseRequest $request)
     {
-        $validated = $request->validate($this->rules());
+        $validated = $request->validated();
 
         $request->user()->courses()->create($validated);
 
@@ -53,16 +56,16 @@ class CourseController extends Controller
     }
 
     // Update an existing course
-    public function update(Request $request, Course $course)
+    public function update(UpdateCourseRequest $request, Course $course)
     {
         Gate::authorize('manage-course', $course);
 
-        $validated = $request->validate($this->rules());
+        $validated = $request->validated();
 
         $course->update($validated);
 
         return redirect()
-            ->route('courses.show', $course)
+            ->to(URL::signedRoute('courses.show', ['course' => $course]))
             ->with('success', 'Course updated successfully!');
     }
 
@@ -78,11 +81,15 @@ class CourseController extends Controller
             ->with('success', 'Course deleted successfully!');
     }
 
-
     public function search(Request $request)
     {
-        // Get the search term from the URL.
-        $search = trim($request->query('search', ''));
+        $validated = $request->validate([
+            'search' => ['nullable', 'string', 'max:100'],
+            'page' => ['nullable', 'integer', 'min:1', 'max:1000'],
+        ]);
+        $search = trim($validated['search'] ?? '');
+        $page = (int) ($validated['page'] ?? 1);
+        $perPage = 10;
 
         // Get the currently logged-in user.
         $user = $request->user();
@@ -96,64 +103,52 @@ class CourseController extends Controller
         }
 
         // Search courses by name.
+        $totalCourses = (clone $query)
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where('name', 'like', '%'.$search.'%');
+            })
+            ->count();
+
+        $lastPage = max(1, (int) ceil($totalCourses / $perPage));
+        $page = min($page, $lastPage);
+
         $courses = $query
             ->when($search !== '', function ($query) use ($search) {
-                $query->where('name', 'like', '%' . $search . '%');
+                $query->where('name', 'like', '%'.$search.'%');
             })
-            ->latest()
+            ->orderBy('id')
+            ->with('user:id,name')
+            ->skip(($page - 1) * $perPage)
+            ->take($perPage)
             ->get([
                 'id',
                 'name',
                 'duration_weeks',
                 'fee',
                 'difficulty',
-                'is_active'
+                'is_active',
+                'user_id',
             ]);
 
-        // Return the matching courses as JSON.
-        return response()->json($courses);
-    }
+        $courseData = $courses->map(function (Course $course) {
+            return [
+                'id' => $course->id,
+                'name' => $course->name,
+                'duration_weeks' => $course->duration_weeks,
+                'fee' => $course->fee,
+                'difficulty' => $course->difficulty,
+                'is_active' => $course->is_active,
+                'creator_name' => $course->user?->name ?? 'Unknown',
+                'show_url' => URL::signedRoute('courses.show', ['course' => $course]),
+                'edit_url' => URL::signedRoute('courses.edit', ['course' => $course]),
+                'delete_url' => URL::signedRoute('courses.destroy', ['course' => $course]),
+            ];
+        });
 
-
-    // Validation rules
-    private function rules(): array
-    {
-        return [
-            'name' => [
-                'required',
-                'string',
-                'max:255',
-                'regex:/^[\pL\pN][\pL\pN\s&().,\'’:+\/-]*$/u',
-            ],
-
-            'description' => [
-                'required',
-                'string',
-                'max:1000',
-            ],
-
-            'duration_weeks' => [
-                'required',
-                'integer',
-                'min:1',
-            ],
-
-            'fee' => [
-                'required',
-                'numeric',
-                'min:0',
-                'decimal:0,2',
-            ],
-
-            'difficulty' => [
-                'required',
-                'in:easy,medium,hard',
-            ],
-
-            'is_active' => [
-                'required',
-                'boolean',
-            ],
-        ];
+        return response()->json([
+            'courses' => $courseData,
+            'current_page' => $page,
+            'last_page' => $lastPage,
+        ]);
     }
 }

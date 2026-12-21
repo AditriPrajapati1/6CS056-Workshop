@@ -10,15 +10,19 @@ class AdminSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(
-            [
-                'email' => 'admin@example.com',
-            ],
-            [
-                'name' => 'Admin',
-                'password' => Hash::make('Admin@123'),
-                'role' => 'admin',
-            ]
-        );
+        $email = config('admin.email');
+        $password = config('admin.password');
+
+        if (! is_string($email) || $email === '' || ! is_string($password) || $password === '') {
+            throw new \RuntimeException('Configure ADMIN_EMAIL and ADMIN_PASSWORD before running AdminSeeder.');
+        }
+
+        $admin = User::firstOrNew(['email' => $email]);
+        $admin->forceFill([
+            'name' => 'Admin',
+            'role' => 'admin',
+            'password' => Hash::make($password),
+        ]);
+        $admin->save();
     }
 }

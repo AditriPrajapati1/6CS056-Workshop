@@ -49,7 +49,7 @@
             </a>
 
             <a
-                href="{{ route('students.edit', $student) }}"
+                href="{{ Illuminate\Support\Facades\URL::signedRoute('students.edit', ['student' => $student]) }}"
                 class="btn btn-warning"
             >
                 Edit Student
