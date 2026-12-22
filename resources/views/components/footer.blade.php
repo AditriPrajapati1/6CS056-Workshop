@@ -1,8 +1,8 @@
 <footer class="footer">
 
     <p>
-        Training Institute Management System
-        &copy; {{ date('Y') }} | All Rights Reserved
+        &copy; {{ date('Y') }} Training Institute Management System.
+        All rights reserved.
     </p>
 
 </footer>

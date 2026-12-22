@@ -11,7 +11,9 @@
         @method('PUT')
     @endif
 
-    <div>
+    {{-- Student Name --}}
+    <div class="form-group {{ $errors->has('name') ? 'has-error' : '' }}">
+
         <label for="name">Name</label>
 
         <input
@@ -24,11 +26,16 @@
         >
 
         @error('name')
-            <p>{{ $message }}</p>
+            <p class="field-error" role="alert">
+                {{ $message }}
+            </p>
         @enderror
+
     </div>
 
-    <div>
+    {{-- Email --}}
+    <div class="form-group {{ $errors->has('email') ? 'has-error' : '' }}">
+
         <label for="email">Email</label>
 
         <input
@@ -41,11 +48,16 @@
         >
 
         @error('email')
-            <p>{{ $message }}</p>
+            <p class="field-error" role="alert">
+                {{ $message }}
+            </p>
         @enderror
+
     </div>
 
-    <div>
+    {{-- Phone --}}
+    <div class="form-group {{ $errors->has('phone') ? 'has-error' : '' }}">
+
         <label for="phone">Phone</label>
 
         <input
@@ -60,11 +72,16 @@
         >
 
         @error('phone')
-            <p>{{ $message }}</p>
+            <p class="field-error" role="alert">
+                {{ $message }}
+            </p>
         @enderror
+
     </div>
 
-    <div>
+    {{-- Address --}}
+    <div class="form-group {{ $errors->has('address') ? 'has-error' : '' }}">
+
         <label for="address">Address</label>
 
         <textarea
@@ -73,11 +90,16 @@
         >{{ old('address', $student->address ?? '') }}</textarea>
 
         @error('address')
-            <p>{{ $message }}</p>
+            <p class="field-error" role="alert">
+                {{ $message }}
+            </p>
         @enderror
+
     </div>
 
-    <div>
+    {{-- Date of Birth --}}
+    <div class="form-group {{ $errors->has('date_of_birth') ? 'has-error' : '' }}">
+
         <label for="date_of_birth">Date of Birth</label>
 
         <input
@@ -94,19 +116,23 @@
         >
 
         @error('date_of_birth')
-            <p>{{ $message }}</p>
+            <p class="field-error" role="alert">
+                {{ $message }}
+            </p>
         @enderror
+
     </div>
 
+    {{-- Form Buttons --}}
     <div class="form-actions">
 
-    <button type="submit" class="btn btn-success">
-        {{ isset($student) ? 'Update Student' : 'Create Student' }}
-    </button>
+        <button type="submit" class="btn btn-success">
+            {{ isset($student) ? 'Update Student' : 'Create Student' }}
+        </button>
 
-    <a href="{{ route('students.index') }}" class="btn btn-secondary">
-        Cancel
-    </a>
+        <a href="{{ route('students.index') }}" class="btn btn-secondary">
+            Cancel
+        </a>
 
     </div>
 

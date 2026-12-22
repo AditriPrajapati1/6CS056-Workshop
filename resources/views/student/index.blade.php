@@ -1,75 +1,107 @@
 <x-layouts.app title="Students">
 
-    <h1>Students</h1>
+    <div class="w-full min-w-0 space-y-5">
 
-    <a href="{{ route('students.create') }}" class="btn btn-primary">
-        Add New Student
-    </a>
+        <h1 class="text-2xl font-bold text-gray-900">Students</h1>
 
-    <div class="form-group" style="margin-top: 20px; margin-bottom: 20px;">
-        <label for="student-search">Search Students</label>
-        <input
-            type="search"
-            id="student-search"
-            placeholder="Search by name, email or phone..."
-            autocomplete="off"
-        >
+        <a href="{{ route('students.create') }}" class="btn btn-primary">
+            Add Student
+        </a>
+
+        <div class="form-group" style="margin-top: 20px; margin-bottom: 20px;">
+            <label for="student-search">Search Students</label>
+            <input
+                type="search"
+                id="student-search"
+                placeholder="Search by name, email or phone..."
+                autocomplete="off"
+            >
+        </div>
+
+        <div id="student-error" role="alert"
+             style="color: red; display: none; margin-bottom: 15px;"></div>
+
+        <!-- Responsive table wrapper -->
+        <div class="w-full min-w-0 max-w-full overflow-x-auto rounded-lg border border-gray-200">
+            <table class="w-full min-w-[700px] border-collapse">
+                <thead>
+                    <tr>
+                        <th class="whitespace-nowrap px-4 py-3 text-left">ID</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left">Name</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left">Email</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left">Phone</th>
+                        <th class="whitespace-nowrap px-4 py-3 text-left">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="student-table-body">
+                    <tr>
+                        <td colspan="5" class="px-4 py-5 text-center">
+                            Loading students...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div id="student-pagination"
+             class="flex flex-wrap items-center gap-3"
+             style="margin-top: 20px;">
+
+            <button
+                type="button"
+                id="student-previous"
+                class="btn btn-primary"
+                disabled
+            >
+                Previous
+            </button>
+
+            <span id="student-page" style="margin: 0 5px;">
+                Page 1
+            </span>
+
+            <button
+                type="button"
+                id="student-next"
+                class="btn btn-primary"
+                disabled
+            >
+                Next
+            </button>
+        </div>
+
     </div>
 
-    <div id="student-error" role="alert" style="color: red; display: none; margin-bottom: 15px;"></div>
+    <!-- Delete confirmation -->
+    <dialog id="student-delete-dialog"
+            class="delete-dialog"
+            aria-labelledby="student-delete-title">
 
-    <div class="table-wrapper">
-        <table>
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Phone</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-
-            <tbody id="student-table-body">
-                <tr>
-                    <td colspan="5">Loading students...</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <div id="student-pagination" style="margin-top: 20px;">
-        <button
-            type="button"
-            id="student-previous"
-            class="btn btn-primary"
-            disabled
-        >
-            Previous
-        </button>
-
-        <span id="student-page" style="margin: 0 15px;">
-            Page 1
-        </span>
-
-        <button
-            type="button"
-            id="student-next"
-            class="btn btn-primary"
-            disabled
-        >
-            Next
-        </button>
-    </div>
-
-    <dialog id="student-delete-dialog" class="delete-dialog" aria-labelledby="student-delete-title">
         <div class="delete-modal-content">
-            <button type="button" class="delete-modal-close" aria-label="Close" id="student-delete-close">&times;</button>
+
+            <button type="button"
+                    class="delete-modal-close"
+                    aria-label="Close"
+                    id="student-delete-close">
+                &times;
+            </button>
+
             <h2 id="student-delete-title">Confirm Deletion</h2>
+
             <p>Are you sure you want to delete this student? This action cannot be undone.</p>
+
             <div class="delete-modal-actions">
-                <button type="button" class="btn btn-secondary" id="student-delete-cancel">Cancel</button>
-                <button type="button" class="btn btn-danger" id="student-delete-confirm">Delete</button>
+                <button type="button" class="btn btn-secondary"
+                        id="student-delete-cancel">
+                    Cancel
+                </button>
+
+                <button type="button" class="btn btn-danger"
+                        id="student-delete-confirm">
+                    Delete
+                </button>
             </div>
         </div>
     </dialog>
@@ -107,12 +139,13 @@
             });
         }
 
-
         function renderStudents(data) {
             if (!data.students || data.students.length === 0) {
                 return `
                     <tr>
-                        <td colspan="5">No students found.</td>
+                        <td colspan="5" class="px-4 py-5 text-center">
+                            No students found.
+                        </td>
                     </tr>
                 `;
             }
@@ -124,6 +157,7 @@
                 const showUrl = escapeStudentHtml(student.show_url);
                 const editUrl = escapeStudentHtml(student.edit_url);
                 const deleteUrl = escapeStudentHtml(student.delete_url);
+
                 let actions = `
                     <a href="${showUrl}" class="btn btn-primary">View</a>
                 `;
@@ -134,11 +168,7 @@
 
                 if (Boolean(student.can_delete)) {
                     actions += `
-                        <form
-                            action="${deleteUrl}"
-                            method="POST"
-                            style="display: inline;"
-                        >
+                        <form action="${deleteUrl}" method="POST" style="display: inline;">
                             <input type="hidden" name="_token" value="${studentCsrfToken}">
                             <input type="hidden" name="_method" value="DELETE">
                             <button type="button" class="btn btn-danger student-delete-trigger">Delete</button>
@@ -148,12 +178,14 @@
 
                 rows += `
                     <tr>
-                        <td>${id}</td>
-                        <td>${escapeStudentHtml(student.name)}</td>
-                        <td>${escapeStudentHtml(student.email)}</td>
-                        <td>${escapeStudentHtml(student.phone)}</td>
-                        <td class="actions">
-                            ${actions}
+                        <td class="whitespace-nowrap px-4 py-3">${id}</td>
+                        <td class="whitespace-nowrap px-4 py-3">${escapeStudentHtml(student.name)}</td>
+                        <td class="whitespace-nowrap px-4 py-3">${escapeStudentHtml(student.email)}</td>
+                        <td class="whitespace-nowrap px-4 py-3">${escapeStudentHtml(student.phone)}</td>
+                        <td class="whitespace-nowrap px-4 py-3">
+                            <div class="flex items-center gap-2">
+                                ${actions}
+                            </div>
                         </td>
                     </tr>
                 `;
@@ -161,7 +193,6 @@
 
             return rows;
         }
-
 
         function updateStudentPagination(currentPage, lastPage) {
             const previousButton = document.querySelector('#student-previous');
@@ -194,7 +225,9 @@
 
             studentTableBody.innerHTML = `
                 <tr>
-                    <td colspan="5">Loading students...</td>
+                    <td colspan="5" class="px-4 py-5 text-center">
+                        Loading students...
+                    </td>
                 </tr>
             `;
 
@@ -231,7 +264,9 @@
 
                 studentTableBody.innerHTML = `
                     <tr>
-                        <td colspan="5">Unable to display students.</td>
+                        <td colspan="5" class="px-4 py-5 text-center">
+                            Unable to display students.
+                        </td>
                     </tr>
                 `;
 

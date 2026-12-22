@@ -1,67 +1,69 @@
-<x-layouts.app title="Login">
+<x-layouts.app title="Sign In">
 
-    <div class="form-card">
+    <div class="auth-page">
+        <div class="auth-card">
 
-        <h1>Login</h1>
+            <div class="auth-heading">
+                <p class="page-eyebrow">TRAINING INSTITUTE</p>
+                <h1>Welcome back</h1>
+                <p>Sign in to continue to your management dashboard.</p>
+            </div>
 
-        <p>Welcome back! Please log in to your account.</p>
+            @if(session('success'))
+                <div class="alert alert-success">
+                    {{ session('success') }}
+                </div>
+            @endif
 
-        @if(session('success'))
-            <p class="success">
-                {{ session('success') }}
+            @if($errors->any())
+                <div class="auth-error-box" role="alert">
+                    @foreach($errors->all() as $error)
+                        <p>{{ $error }}</p>
+                    @endforeach
+                </div>
+            @endif
+
+            <form action="{{ route('login.authenticate') }}" method="POST">
+                @csrf
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ old('email') }}"
+                        placeholder="Enter your email address"
+                        maxlength="255"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        maxlength="255"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Sign in
+                </button>
+            </form>
+
+            <p class="auth-footer">
+                Don't have an account?
+                <a href="{{ route('register') }}">Create an account</a>
             </p>
-        @endif
 
-        @if($errors->any())
-            <div class="error">
-                @foreach($errors->all() as $error)
-                    <p>{{ $error }}</p>
-                @endforeach
-            </div>
-        @endif
-
-        <form action="{{ route('login.authenticate') }}" method="POST">
-
-            @csrf
-
-            <div class="form-group">
-                <label for="email">Email Address</label>
-
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value="{{ old('email') }}"
-                    maxlength="255"
-                    autocomplete="email"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="password">Password</label>
-
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    maxlength="255"
-                    autocomplete="current-password"
-                    required
-                >
-            </div>
-
-            <button type="submit" class="btn btn-primary">
-                Login
-            </button>
-
-        </form>
-
-        <p>
-            Don't have an account?
-            <a href="{{ route('register') }}">Register here</a>
-        </p>
-
+        </div>
     </div>
 
 </x-layouts.app>

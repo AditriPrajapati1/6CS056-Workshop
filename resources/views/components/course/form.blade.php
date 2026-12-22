@@ -12,7 +12,8 @@
     @endif
 
     {{-- Course Name --}}
-    <div>
+    <div class="form-group {{ $errors->has('name') ? 'has-error' : '' }}">
+
         <label for="name">Course Name</label>
 
         <input
@@ -25,12 +26,16 @@
         >
 
         @error('name')
-            <p>{{ $message }}</p>
+            <p class="field-error" role="alert">
+                {{ $message }}
+            </p>
         @enderror
+
     </div>
 
     {{-- Description --}}
-    <div>
+    <div class="form-group {{ $errors->has('description') ? 'has-error' : '' }}">
+
         <label for="description">Description</label>
 
         <textarea
@@ -40,12 +45,16 @@
         >{{ old('description', $course->description ?? '') }}</textarea>
 
         @error('description')
-            <p>{{ $message }}</p>
+            <p class="field-error" role="alert">
+                {{ $message }}
+            </p>
         @enderror
+
     </div>
 
     {{-- Duration --}}
-    <div>
+    <div class="form-group {{ $errors->has('duration_weeks') ? 'has-error' : '' }}">
+
         <label for="duration_weeks">Duration (Weeks)</label>
 
         <input
@@ -59,12 +68,16 @@
         >
 
         @error('duration_weeks')
-            <p>{{ $message }}</p>
+            <p class="field-error" role="alert">
+                {{ $message }}
+            </p>
         @enderror
+
     </div>
 
-    {{-- Fee --}}
-    <div>
+    {{-- Course Fee --}}
+    <div class="form-group {{ $errors->has('fee') ? 'has-error' : '' }}">
+
         <label for="fee">Course Fee</label>
 
         <input
@@ -79,12 +92,16 @@
         >
 
         @error('fee')
-            <p>{{ $message }}</p>
+            <p class="field-error" role="alert">
+                {{ $message }}
+            </p>
         @enderror
+
     </div>
 
     {{-- Difficulty --}}
-    <div>
+    <div class="form-group {{ $errors->has('difficulty') ? 'has-error' : '' }}">
+
         <label for="difficulty">Difficulty</label>
 
         <select id="difficulty" name="difficulty" required>
@@ -115,12 +132,16 @@
         </select>
 
         @error('difficulty')
-            <p>{{ $message }}</p>
+            <p class="field-error" role="alert">
+                {{ $message }}
+            </p>
         @enderror
+
     </div>
 
-    {{-- Active Status --}}
-    <div>
+    {{-- Course Status --}}
+    <div class="form-group {{ $errors->has('is_active') ? 'has-error' : '' }}">
+
         <label for="is_active">Course Status</label>
 
         <select id="is_active" name="is_active" required>
@@ -142,19 +163,23 @@
         </select>
 
         @error('is_active')
-            <p>{{ $message }}</p>
+            <p class="field-error" role="alert">
+                {{ $message }}
+            </p>
         @enderror
+
     </div>
 
+    {{-- Form Buttons --}}
     <div class="form-actions">
 
-    <button type="submit" class="btn btn-success">
-        {{ isset($course) ? 'Update Course' : 'Create Course' }}
-    </button>
+        <button type="submit" class="btn btn-success">
+            {{ isset($course) ? 'Update Course' : 'Create Course' }}
+        </button>
 
-    <a href="{{ route('courses.index') }}" class="btn btn-secondary">
-        Cancel
-    </a>
+        <a href="{{ route('courses.index') }}" class="btn btn-secondary">
+            Cancel
+        </a>
 
     </div>
 

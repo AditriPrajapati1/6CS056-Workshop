@@ -1,13 +1,26 @@
-@props(['name', 'label', 'value' => ''])
+@props([
+    'name',
+    'label',
+    'value' => ''
+])
 
-<div class="form-group">
-    <label for="{{ $name }}">{{ $label }}</label>
+<div class="form-group {{ $errors->has($name) ? 'has-error' : '' }}">
 
-    <textarea id="{{ $name }}"
-              name="{{ $name }}"
-              {{ $attributes }}>{{ old($name, $value) }}</textarea>
+    <label for="{{ $name }}">
+        {{ $label }}
+    </label>
+
+    <textarea
+        id="{{ $name }}"
+        name="{{ $name }}"
+        aria-invalid="{{ $errors->has($name) ? 'true' : 'false' }}"
+        {{ $attributes }}
+    >{{ old($name, $value) }}</textarea>
 
     @error($name)
-        <p class="error">{{ $message }}</p>
+        <p class="field-error" role="alert">
+            {{ $message }}
+        </p>
     @enderror
+
 </div>

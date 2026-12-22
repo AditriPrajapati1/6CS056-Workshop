@@ -1,30 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ $title ?? 'Training Institute Management System' }}</title>
 
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
 <body>
 
-    <x-navbar />
+    <div class="app-shell">
 
-    <main class="container">
+        <x-navbar />
 
-        <x-alert />
+        <div class="app-body">
 
-        {{ $slot }}
+            @auth
+                <x-sidebar />
+            @endauth
 
-    </main>
+            <main class="main-area">
 
-    <x-footer />
+                <div class="content-wrap">
+
+                    <x-alert />
+
+                    {{ $slot }}
+
+                </div>
+
+            </main>
+
+        </div>
+
+        <x-footer />
+
+    </div>
 
 </body>
-
 </html>

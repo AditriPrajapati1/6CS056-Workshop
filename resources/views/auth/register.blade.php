@@ -1,155 +1,154 @@
-<x-layouts.app title="Register">
+<x-layouts.app title="Create Account">
 
-    <div class="form-card">
+    <div class="auth-page">
+        <div class="auth-card">
 
-        <h1>Create an Account</h1>
-
-        <p>Register to access the Training Institute application.</p>
-
-        @if($errors->any())
-            <div class="error">
-                @foreach($errors->all() as $error)
-                    <p>{{ $error }}</p>
-                @endforeach
-            </div>
-        @endif
-
-        <form action="{{ route('register.store') }}" method="POST">
-
-            @csrf
-
-            <div class="form-group">
-                <label for="name">Full Name</label>
-
-                <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value="{{ old('name') }}"
-                    pattern="[\p{L}\p{M}]+(?:[ '\-][\p{L}\p{M}]+)*"
-                    maxlength="255"
-                    autocomplete="name"
-                    aria-invalid="{{ $errors->has('name') ? 'true' : 'false' }}"
-                    @if($errors->has('name')) aria-describedby="name-error" @endif
-                    required
-                >
-
-                @error('name')
-                    <p class="field-error" id="name-error">{{ $message }}</p>
-                @enderror
+            <div class="auth-heading">
+                <p class="page-eyebrow">TRAINING INSTITUTE</p>
+                <h1>Create your account</h1>
+                <p>Enter your details to register for the management portal.</p>
             </div>
 
-            <div class="form-group">
-                <label for="email">Email Address</label>
+            @if($errors->any())
+                <div class="auth-error-box" role="alert">
+                    @foreach($errors->all() as $error)
+                        <p>{{ $error }}</p>
+                    @endforeach
+                </div>
+            @endif
 
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value="{{ old('email') }}"
-                    maxlength="255"
-                    autocomplete="email"
-                    aria-invalid="{{ $errors->has('email') ? 'true' : 'false' }}"
-                    @if($errors->has('email')) aria-describedby="email-error" @endif
-                    required
-                >
+            <form action="{{ route('register.store') }}" method="POST">
+                @csrf
 
-                @error('email')
-                    <p class="field-error" id="email-error">{{ $message }}</p>
-                @enderror
-            </div>
+                <div class="form-group">
+                    <label for="name">Full name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        value="{{ old('name') }}"
+                        placeholder="Enter your full name"
+                        pattern="[\p{L}\p{M}]+(?:[ '\-][\p{L}\p{M}]+)*"
+                        maxlength="255"
+                        autocomplete="name"
+                        aria-invalid="{{ $errors->has('name') ? 'true' : 'false' }}"
+                        required
+                    >
+                    @error('name')
+                        <p class="field-error">{{ $message }}</p>
+                    @enderror
+                </div>
 
-            <div class="form-group">
-                <label for="phone">Phone Number</label>
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ old('email') }}"
+                        placeholder="name@example.com"
+                        maxlength="255"
+                        autocomplete="email"
+                        aria-invalid="{{ $errors->has('email') ? 'true' : 'false' }}"
+                        required
+                    >
+                    @error('email')
+                        <p class="field-error">{{ $message }}</p>
+                    @enderror
+                </div>
 
-                <input
-                    type="text"
-                    id="phone"
-                    name="phone"
-                    value="{{ old('phone') }}"
-                    inputmode="numeric"
-                    pattern="[0-9 +\-]{7,20}"
-                    maxlength="20"
-                    autocomplete="tel"
-                    aria-invalid="{{ $errors->has('phone') ? 'true' : 'false' }}"
-                    @if($errors->has('phone')) aria-describedby="phone-error" @endif
-                    required
-                >
+                <div class="form-group">
+                    <label for="phone">Phone number</label>
+                    <input
+                        type="text"
+                        id="phone"
+                        name="phone"
+                        value="{{ old('phone') }}"
+                        placeholder="Enter your phone number"
+                        inputmode="numeric"
+                        pattern="[0-9 +\-]{7,20}"
+                        maxlength="20"
+                        autocomplete="tel"
+                        aria-invalid="{{ $errors->has('phone') ? 'true' : 'false' }}"
+                        required
+                    >
+                    @error('phone')
+                        <p class="field-error">{{ $message }}</p>
+                    @enderror
+                </div>
 
-                @error('phone')
-                    <p class="field-error" id="phone-error">{{ $message }}</p>
-                @enderror
-            </div>
+                <div class="form-group">
+                    <label for="address">Address <span class="search-hint">(Optional)</span></label>
+                    <textarea
+                        id="address"
+                        name="address"
+                        placeholder="Enter your address"
+                        maxlength="500"
+                        rows="3"
+                        aria-invalid="{{ $errors->has('address') ? 'true' : 'false' }}"
+                    >{{ old('address') }}</textarea>
+                    @error('address')
+                        <p class="field-error">{{ $message }}</p>
+                    @enderror
+                </div>
 
-            <div class="form-group">
-                <label for="address">Address (optional)</label>
-                <textarea
-                    id="address"
-                    name="address"
-                    maxlength="500"
-                    aria-invalid="{{ $errors->has('address') ? 'true' : 'false' }}"
-                    @if($errors->has('address')) aria-describedby="address-error" @endif
-                >{{ old('address') }}</textarea>
-                @error('address')
-                    <p class="field-error" id="address-error">{{ $message }}</p>
-                @enderror
-            </div>
+                <div class="form-group">
+                    <label for="date_of_birth">Date of birth <span class="search-hint">(Optional)</span></label>
+                    <input
+                        type="date"
+                        id="date_of_birth"
+                        name="date_of_birth"
+                        value="{{ old('date_of_birth') }}"
+                        max="{{ now()->toDateString() }}"
+                        aria-invalid="{{ $errors->has('date_of_birth') ? 'true' : 'false' }}"
+                    >
+                    @error('date_of_birth')
+                        <p class="field-error">{{ $message }}</p>
+                    @enderror
+                </div>
 
-            <div class="form-group">
-                <label for="date_of_birth">Date of Birth (optional)</label>
-                <input
-                    type="date"
-                    id="date_of_birth"
-                    name="date_of_birth"
-                    value="{{ old('date_of_birth') }}"
-                    max="{{ now()->toDateString() }}"
-                    aria-invalid="{{ $errors->has('date_of_birth') ? 'true' : 'false' }}"
-                    @if($errors->has('date_of_birth')) aria-describedby="dob-error" @endif
-                >
-                @error('date_of_birth')
-                    <p class="field-error" id="dob-error">{{ $message }}</p>
-                @enderror
-            </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password (minimum 8 characters)"
+                        minlength="8"
+                        maxlength="255"
+                        autocomplete="new-password"
+                        required
+                    >
+                    @error('password')
+                        <p class="field-error">{{ $message }}</p>
+                    @enderror
+                </div>
 
-            <div class="form-group">
-                <label for="password">Password</label>
+                <div class="form-group">
+                    <label for="password_confirmation">Confirm password</label>
+                    <input
+                        type="password"
+                        id="password_confirmation"
+                        name="password_confirmation"
+                        placeholder="Enter your password again"
+                        minlength="8"
+                        maxlength="255"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
 
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    minlength="8"
-                    maxlength="255"
-                    autocomplete="new-password"
-                    required
-                >
-            </div>
+                <button type="submit" class="btn btn-primary">
+                    Create account
+                </button>
+            </form>
 
-            <div class="form-group">
-                <label for="password_confirmation">Confirm Password</label>
+            <p class="auth-footer">
+                Already have an account?
+                <a href="{{ route('login') }}">Sign in</a>
+            </p>
 
-                <input
-                    type="password"
-                    id="password_confirmation"
-                    name="password_confirmation"
-                    minlength="8"
-                    maxlength="255"
-                    autocomplete="new-password"
-                    required
-                >
-            </div>
-
-            <button type="submit" class="btn btn-primary">
-                Register
-            </button>
-
-        </form>
-
-        <p>
-            Already have an account?
-            <a href="{{ route('login') }}">Login here</a>
-        </p>
-
+        </div>
     </div>
 
 </x-layouts.app>
